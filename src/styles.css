@@ -1,0 +1,430 @@
+@font-face {
+  font-family: "Geologica";
+  src: url("./fonts/geologica.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aempirial";
+  src: url("./fonts/aempirial.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aempirial";
+  src: url("./fonts/aempirialitalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+.mini-app {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #1A1A1A;
+  --accent: #AC1313;
+}
+
+.mini-app * {
+  box-sizing: border-box;
+}
+
+.mini-app {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Geologica", Arial, sans-serif;
+  font-weight: 200;
+  line-height: 1.65;
+}
+
+.mini-app a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.mini-app .mini-shell {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+.mini-app .masthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #E3E3E3;
+  font: 12px/1.6 "Geologica", Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+.mini-app .masthead a {
+  text-decoration: none;
+}
+
+.mini-app .masthead span {
+  color: #898989;
+}
+
+.mini-app nav {
+  display: flex;
+  gap: 28px;
+  padding: 22px 0;
+  font-family: "Geologica", Arial, sans-serif;
+}
+
+.mini-app nav a {
+  text-decoration: none;
+  padding-bottom: 8px;
+}
+
+.mini-app nav a[aria-current] {
+  border-bottom: 3px solid var(--accent);
+  color: var(--accent);
+}
+
+.mini-app .hero {
+  padding: 42px 0;
+}
+
+.mini-app .eyebrow {
+  font: 11px/1.6 "Geologica", Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.mini-app h1 {
+  font-size: clamp(42px,8vw,76px);
+  line-height: 1.05;
+  font-weight: normal;
+  letter-spacing: normal;
+  margin: 22px 0;
+}
+
+.mini-app h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+.mini-app h3 {
+  font-size: 19px;
+}
+
+.mini-app .hero>p:last-child {
+  max-width: 560px;
+}
+
+.mini-app .tags,
+.mini-app .actions,
+.mini-app .modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.mini-app .tags span,
+.mini-app .badge {
+  font: 11px/1.6 "Geologica", Arial, sans-serif;
+  border: 1px solid #E3E3E3;
+  padding: 6px 10px;
+}
+
+.mini-app .panel {
+  padding: 28px;
+  margin: 0 0 24px;
+  background: #ffffff;
+  border: 1px solid #E3E3E3;
+  border-radius: 0;
+}
+
+.mini-app .address {
+  color: #898989;
+  font: 14px "Geologica", Arial, sans-serif;
+}
+
+.mini-app blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 24px 0;
+  padding: 8px 20px;
+  font-style: italic;
+}
+
+.mini-app button {
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+  padding: 13px 20px;
+  font: 14px "Geologica", Arial, sans-serif;
+  border-radius: 0;
+}
+
+.mini-app .modes button {
+  background: white;
+  color: var(--accent);
+}
+
+.mini-app .modes .selected {
+  background: var(--accent);
+  color: white;
+}
+
+.mini-app progress {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  accent-color: var(--accent);
+  height: 8px;
+}
+
+.mini-app .done {
+  color: #AC1313;
+}
+
+.mini-app .summary {
+  background: #F8F8F8;
+}
+
+.mini-app label {
+  display: block;
+  margin: 20px 0 8px;
+  font: 14px/1.6 "Geologica", Arial, sans-serif;
+}
+
+.mini-app select,
+.mini-app textarea,
+.mini-app input[type=file] {
+  width: 100%;
+  font: 16px/1.5 "Geologica", Arial, sans-serif;
+  padding: 12px;
+  border: 1px solid #aaa;
+  background: white;
+  border-radius: 0;
+}
+
+.mini-app textarea {
+  resize: vertical;
+}
+
+.mini-app input[type=file] {
+  margin-bottom: 20px;
+}
+
+.mini-app .consent {
+  margin-bottom: 20px;
+}
+
+.mini-app .note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mini-app .panel img {
+  display: block;
+  max-width: 100%;
+  max-height: 600px;
+  margin-top: 20px;
+}
+
+.mini-app .flash {
+  padding: 16px;
+  background: #F8F8F8;
+}
+
+.mini-app .empty {
+  padding: 24px;
+  text-align: center;
+}
+
+.mini-app footer {
+  font: 12px/1.7 "Geologica", Arial, sans-serif;
+  color: #898989;
+  padding: 25px 0 50px;
+}
+
+.mini-app a:focus-visible,
+.mini-app button:focus-visible,
+.mini-app input:focus-visible,
+.mini-app textarea:focus-visible,
+.mini-app select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media(max-width:520px) {
+  .mini-app .mini-shell {
+    padding: 0 16px;
+  }
+
+  .mini-app .panel {
+    padding: 20px;
+  }
+
+  .mini-app nav {
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  .mini-app .masthead {
+    letter-spacing: 0;
+  }
+
+  .mini-app .masthead span {
+    display: block;
+  }
+
+  .mini-app .hero {
+    padding: 25px 0;
+  }
+
+  .mini-app h2 {
+    font-size: 26px;
+  }
+
+}
+
+.mini-app h1,
+.mini-app h2 {
+  font-family: "Aempirial", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mini-app h2 {
+  font-size: 48px;
+}
+
+.mini-app h3,
+.mini-app nav,
+.mini-app button,
+.mini-app .masthead,
+.mini-app .modes .selected {
+  font-weight: 500;
+}
+
+.mini-app button:hover {
+  background: #8f1010;
+  color: white;
+}
+
+.mini-app input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .mini-app h2 {
+    font-size: 36px;
+  }
+}
+
+.mini-app [hidden] {
+  display: none !important;
+}
+
+.mini-app .comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mini-app .comparison figure {
+  margin: 0;
+}
+
+.mini-app .comparison img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  margin-top: 8px;
+}
+
+.mini-app .sources {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mini-app .api-status {
+  padding: 16px 0;
+  color: #898989;
+}
+
+@media (max-width: 520px) {
+  .mini-app .comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-app .petition-form summary {
+  width: fit-content;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.mini-app .petition-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aaa;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.mini-app .petition-form form > button {
+  margin-top: 20px;
+}
+
+.mini-app .petition-statistics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.mini-app .petition-statistics strong {
+  color: var(--accent);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.mini-app .demo-statistics {
+  color: #777;
+  font-size: 12px;
+}
+
+.mini-app .share-button {
+  background: white;
+  color: var(--accent);
+}
+
+.mini-app .share-url {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  font: inherit;
+}
+
+.mini-app button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.mini-app .flash[data-error="true"] {
+  border-left: 3px solid var(--accent);
+}
+
+.mini-app .empty {
+  overflow-wrap: anywhere;
+}

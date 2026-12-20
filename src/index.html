@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#AC1313">
+    <title>Москведение · Mini App</title>
+  </head>
+  <body class="mini-app">
+    <main class="mini-shell">
+      <header class="masthead">
+        <a href="?section=walks">МОСКВЕДЕНИЕ <span>/ MINI APP</span></a>
+        <a data-site-link>На сайт ↗</a>
+      </header>
+      <nav aria-label="Разделы">
+        <a href="?section=walks" data-section-link="walks">Прогулки</a>
+        <a href="?section=petitions" data-section-link="petitions">Петиции</a>
+        <a href="?section=observations" data-section-link="observations">Наблюдения</a>
+      </nav>
+      <p class="flash" data-message role="status" hidden></p>
+      <p class="api-status" data-api-status role="status">Загрузка данных…</p>
+      <button type="button" data-api-retry hidden>Повторить загрузку</button>
+      <noscript><p>Для загрузки маршрутов включите JavaScript в браузере.</p></noscript>
+
+      <section data-section="walks" hidden>
+        <div class="hero">
+          <p class="eyebrow">Прогулка по Москве</p>
+          <h1 data-route-title>Четыре слоя Москвы</h1>
+          <p>Маршрут от Зарядья до Шаболовки с историями мест и заданиями для наблюдений.</p>
+          <div class="tags">
+            <span data-stop-count>Загрузка остановок…</span>
+            <span>Пешком и на транспорте</span>
+            <span>В своём темпе</span>
+          </div>
+        </div>
+        <section class="panel">
+          <h2>Формат прогулки</h2>
+          <div class="modes">
+            <button type="button" data-mode="online" aria-pressed="false">Онлайн</button>
+            <button type="button" data-mode="city" aria-pressed="false">В городе</button>
+          </div>
+          <p data-mode-description></p>
+          <strong data-progress-label>Загрузка прогресса…</strong>
+          <progress data-progress max="1" value="0" aria-label="Прогресс прогулки"></progress>
+        </section>
+        <div data-stops></div>
+        <section class="summary panel" data-summary hidden>
+          <p class="eyebrow">Прогулка завершена</p>
+          <h2>Все остановки пройдены</h2>
+          <p data-summary-text></p>
+          <a href="?section=observations">Открыть дневник</a>
+        </section>
+      </section>
+
+      <section data-section="petitions" hidden>
+        <div class="hero">
+          <p class="eyebrow">Сохранение городского наследия</p>
+          <h1>Петиции</h1>
+          <p>Инициативы в поддержку исторических мест Москвы.</p>
+        </div>
+        <details class="panel petition-form">
+          <summary>Добавить место</summary>
+          <h2>Новое место</h2>
+          <form data-request="petitions">
+            <label for="petition-title">Название инициативы</label>
+            <input id="petition-title" name="petition[title]" required maxlength="200">
+            <label for="petition-place">Название места</label>
+            <input id="petition-place" name="petition[place_name]" required maxlength="200">
+            <label for="petition-address">Адрес</label>
+            <input id="petition-address" name="petition[address]" required maxlength="200">
+            <label for="petition-description">Почему место важно и что нужно сохранить</label>
+            <textarea id="petition-description" name="petition[description]" required maxlength="5000" rows="5"></textarea>
+            <label for="petition-url">Ссылка на петицию (если есть)</label>
+            <input id="petition-url" type="url" name="petition[petition_url]" maxlength="1000" placeholder="https://">
+            <button type="submit">Добавить место</button>
+          </form>
+        </details>
+        <div data-petitions></div>
+        <p data-share-status role="status" hidden></p>
+      </section>
+
+      <section data-section="observations" hidden>
+        <div class="hero">
+          <p class="eyebrow">Личный дневник</p>
+          <h1>Наблюдения</h1>
+          <p>Фотографии и заметки о местах, которые вы изучили.</p>
+        </div>
+        <section class="panel" id="new-observation">
+          <h2>Новое наблюдение</h2>
+          <form data-request="observations">
+            <label for="observation-place">Место</label>
+            <select id="observation-place" name="observation[stop_key]" required></select>
+            <label for="observation-body">Ваша заметка</label>
+            <textarea id="observation-body" name="observation[body]" required maxlength="5000" rows="5"></textarea>
+            <label for="observation-photo">Фото — JPEG, PNG или WebP до 20 МБ (необязательно)</label>
+            <input id="observation-photo" name="observation[photo]" type="file" accept="image/jpeg,image/png,image/webp">
+            <button type="submit">Сохранить в дневник</button>
+          </form>
+        </section>
+        <div data-observations></div>
+      </section>
+
+      <template data-stop-template>
+        <article class="stop panel">
+          <p class="eyebrow" data-stop-number></p>
+          <h2 data-stop-name></h2>
+          <p class="address" data-stop-address></p>
+          <div class="comparison">
+            <figure data-archive hidden>
+              <figcaption>Тогда</figcaption>
+              <img loading="lazy" data-archive-image>
+            </figure>
+            <figure data-current hidden>
+              <figcaption>Сейчас</figcaption>
+              <img loading="lazy" data-current-image>
+            </figure>
+          </div>
+          <h3>История места</h3>
+          <p class="note" data-stop-history></p>
+          <p class="note sources" data-stop-sources hidden></p>
+          <blockquote data-stop-task></blockquote>
+          <p><a data-map-link hidden target="_blank" rel="noopener noreferrer">Показать на карте</a></p>
+          <div class="actions">
+            <form data-request="complete" data-complete-form>
+              <input type="hidden" name="stop_key" data-stop-key>
+              <button type="submit">Отметить прохождение</button>
+            </form>
+            <span class="done" data-stop-done hidden>✓ Пройдено</span>
+            <a data-observation-link>Записать наблюдение</a>
+          </div>
+          <p data-petition-link hidden><a href="?section=petitions">Петиция о сохранении башни</a></p>
+        </article>
+      </template>
+
+      <template data-petition-template>
+        <article class="panel petition-card">
+          <p class="eyebrow" data-petition-place></p>
+          <h2 data-petition-title></h2>
+          <p class="address" data-petition-address></p>
+          <img data-petition-image hidden loading="lazy">
+          <p class="note" data-petition-description></p>
+          <div class="petition-statistics">
+            <strong data-petition-count></strong>
+            <span>чел. подписали петицию</span>
+          </div>
+          <div class="actions">
+            <form data-request="sign" data-petition-sign-form>
+              <input type="hidden" name="petition_id" data-petition-id>
+              <button type="submit">Поддержать сохранение</button>
+            </form>
+            <span class="done" data-petition-signed hidden>✓ Вы поддержали</span>
+            <a data-petition-external hidden target="_blank" rel="noopener noreferrer">Подписать петицию</a>
+            <button type="button" class="share-button" data-petition-share>Поделиться</button>
+          </div>
+          <input class="share-url" data-share-url readonly hidden aria-label="Ссылка на инициативу">
+        </article>
+      </template>
+
+      <template data-observation-template>
+        <article class="panel">
+          <p class="eyebrow" data-observation-date></p>
+          <h2 data-observation-place></h2>
+          <p class="note" data-observation-body></p>
+          <img data-observation-photo hidden loading="lazy">
+        </article>
+      </template>
+    </main>
+  </body>
+</html>
